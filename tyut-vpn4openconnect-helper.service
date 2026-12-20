@@ -1,0 +1,15 @@
+[Unit]
+Description=tyut-vpn4openconnect helper
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /usr/local/lib/tyut-vpn4openconnect/tyut_vpn4openconnect_helper.py
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=2
+KillMode=control-group
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
